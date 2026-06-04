@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAAZ World Explore</title>
+  <meta name="description" content="Explore the world's most amazing places with ZAAZ World Explore. Travel stories, hidden gems, and breathtaking destinations." />
+  <meta name="keywords" content="world explore, travel, amazing places, hidden gems, travel blog, destinations" />
+  <meta name="author" content="ZAAZ World Explore" />
+  <meta property="og:title" content="ZAAZ World Explore" />
+  <meta property="og:description" content="Explore the world's most amazing places." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://zaazworldexplore.netlify.app/" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">ZAAZ <span>World Explore</span></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-tag">✦ Travel &amp; Discovery</p>
+      <h1>Explore The World's Most Amazing Places</h1>
+      <p class="hero-sub">Har roz ek nai jagah, ek nai kahani. Every day a new destination awaits.</p>
+      <a href="blog.html" class="btn">Read Posts</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&w=700" alt="World Explore" />
+    </div>
+  </section>
+
+  <section class="posts-section">
+    <h2 class="section-title">Latest Posts</h2>
+    <div class="posts-grid" id="posts-grid">
+      <!-- Posts load here -->
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 ZAAZ World Explore — Made with ❤️</p>
+  </footer>
+
+  <script src="posts.js"></script>
+  <script>
+    const grid = document.getElementById('posts-grid');
+    const latest = posts.slice(0, 6);
+    latest.forEach(post => {
+      grid.innerHTML += `
+        <a href="post.html?id=${post.id}" class="post-card">
+          <img src="${post.image}" alt="${post.title}" />
+          <div class="post-info">
+            <span class="post-tag">${post.tag}</span>
+            <h3>${post.title}</h3>
+            <p>${post.excerpt}</p>
+            <span class="post-date">${post.date}</span>
+          </div>
+        </a>`;
+    });
+  </script>
+</body>
+</html>

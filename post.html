@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">Post — ZAAZ World Explore</title>
+  <meta name="description" id="meta-desc" content="" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">ZAAZ <span>World Explore</span></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="single-post" id="post-content">
+    <p>Loading...</p>
+  </article>
+
+  <section class="related-section">
+    <h2 class="section-title">More Posts</h2>
+    <div class="posts-grid" id="related-posts"></div>
+  </section>
+
+  <footer>
+    <p>© 2024 ZAAZ World Explore — Made with ❤️</p>
+  </footer>
+
+  <script src="posts.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'));
+    const post = posts.find(p => p.id === id);
+    const container = document.getElementById('post-content');
+
+    if (post) {
+      document.title = post.title + ' — ZAAZ World Explore';
+      document.getElementById('meta-title').textContent = post.title + ' — ZAAZ World Explore';
+      document.getElementById('meta-desc').content = post.excerpt;
+
+      container.innerHTML = `
+        <div class="post-header">
+          <span class="post-tag">${post.tag}</span>
+          <h1>${post.title}</h1>
+          <span class="post-date">${post.date}</span>
+        </div>
+        <img class="post-hero-img" src="${post.image}" alt="${post.title}" />
+        <div class="post-body">${post.content}</div>
+      `;
+
+      const related = document.getElementById('related-posts');
+      posts.filter(p => p.id !== id).slice(0, 3).forEach(p => {
+        related.innerHTML += `
+          <a href="post.html?id=${p.id}" class="post-card">
+            <img src="${p.image}" alt="${p.title}" />
+            <div class="post-info">
+              <span class="post-tag">${p.tag}</span>
+              <h3>${p.title}</h3>
+              <p>${p.excerpt}</p>
+              <span class="post-date">${p.date}</span>
+            </div>
+          </a>`;
+      });
+    } else {
+      container.innerHTML = '<p>Post not found.</p>';
+    }
+  </script>
+</body>
+</html>

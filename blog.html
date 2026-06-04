@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — ZAAZ World Explore</title>
+  <meta name="description" content="All travel posts by ZAAZ World Explore. Amazing places from around the world." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">ZAAZ <span>World Explore</span></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <h1>All Posts</h1>
+    <p>Duniya ki har khoobsurat jagah yahan milegi</p>
+  </div>
+
+  <section class="posts-section">
+    <div class="posts-grid" id="all-posts"></div>
+  </section>
+
+  <footer>
+    <p>© 2024 ZAAZ World Explore — Made with ❤️</p>
+  </footer>
+
+  <script src="posts.js"></script>
+  <script>
+    const grid = document.getElementById('all-posts');
+    posts.forEach(post => {
+      grid.innerHTML += `
+        <a href="post.html?id=${post.id}" class="post-card">
+          <img src="${post.image}" alt="${post.title}" />
+          <div class="post-info">
+            <span class="post-tag">${post.tag}</span>
+            <h3>${post.title}</h3>
+            <p>${post.excerpt}</p>
+            <span class="post-date">${post.date}</span>
+          </div>
+        </a>`;
+    });
+  </script>
+</body>
+</html>
