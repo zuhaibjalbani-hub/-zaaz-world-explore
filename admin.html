@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAAZ Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d0d0d; color: #e8e0d0; font-family: 'DM Sans', sans-serif; padding: 20px; }
+    h1 { color: #c9a84c; font-size: 1.6rem; margin-bottom: 6px; }
+    .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 30px; }
+    .card { background: #161616; border: 1px solid #2a2a2a; padding: 24px; margin-bottom: 20px; }
+    label { display: block; color: #c9a84c; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; margin-top: 18px; }
+    input, textarea, select {
+      width: 100%; background: #0d0d0d; border: 1px solid #2a2a2a; color: #e8e0d0;
+      padding: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border 0.2s;
+    }
+    input:focus, textarea:focus { border-color: #c9a84c; }
+    textarea { resize: vertical; min-height: 120px; }
+    .btn { background: #c9a84c; color: #000; border: none; padding: 14px 28px; font-size: 0.9rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; margin-top: 20px; width: 100%; }
+    .btn:hover { background: #e8c97a; }
+    .btn-copy { background: #1e3a2f; color: #4caf82; border: 1px solid #4caf82; padding: 10px 20px; font-size: 0.85rem; cursor: pointer; margin-top: 10px; width: 100%; }
+    .btn-copy:hover { background: #2a4a3a; }
+    .output-box { background: #050505; border: 1px solid #2a2a2a; padding: 16px; font-family: monospace; font-size: 0.78rem; color: #888; white-space: pre-wrap; word-break: break-all; max-height: 300px; overflow-y: auto; margin-top: 12px; }
+    .steps { background: #0d1a0d; border: 1px solid #1a3a1a; padding: 20px; margin-top: 20px; }
+    .steps h3 { color: #4caf82; margin-bottom: 14px; }
+    .steps ol { padding-left: 20px; }
+    .steps li { color: #aaa; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.6; }
+    .steps li strong { color: #e8e0d0; }
+    .tag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .tag-btn { background: #0d0d0d; border: 1px solid #2a2a2a; color: #888; padding: 8px; cursor: pointer; font-size: 0.8rem; text-align: center; transition: all 0.2s; }
+    .tag-btn.active { border-color: #c9a84c; color: #c9a84c; background: #1a1500; }
+    .preview { background: #050505; border: 1px solid #2a2a2a; padding: 20px; margin-top: 12px; }
+    .preview h2 { color: #c9a84c; font-size: 1.1rem; margin-bottom: 8px; }
+    .preview p { color: #aaa; font-size: 0.9rem; line-height: 1.7; }
+    .success { background: #0d1a0d; border: 1px solid #4caf82; padding: 14px; color: #4caf82; margin-top: 12px; display: none; text-align: center; }
+    .para-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .para-row textarea { flex: 1; min-height: 80px; }
+    .remove-btn { background: #3a0d0d; border: 1px solid #8b2020; color: #ff6b6b; padding: 8px 12px; cursor: pointer; font-size: 0.8rem; white-space: nowrap; margin-top: 0; width: auto; }
+    .add-para-btn { background: #0d1a2a; border: 1px solid #2a4a6a; color: #6ab4ff; padding: 10px; cursor: pointer; width: 100%; font-size: 0.85rem; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<h1>✦ ZAAZ Admin Panel</h1>
+<p class="subtitle">Naya post likho aur code generate karo — bina coding ke!</p>
+
+<div class="card">
+  <label>Post Title (Urdu + English)</label>
+  <input type="text" id="title" placeholder="Jaise: Skardu: Jannat Ka Darwaza — Gateway to Paradise" />
+
+  <label>Category Tag</label>
+  <div class="tag-grid">
+    <div class="tag-btn active" onclick="selectTag(this, 'Pakistan')">🇵🇰 Pakistan</div>
+    <div class="tag-btn" onclick="selectTag(this, 'Asia')">🌏 Asia</div>
+    <div class="tag-btn" onclick="selectTag(this, 'Europe')">🌍 Europe</div>
+    <div class="tag-btn" onclick="selectTag(this, 'Africa')">🌍 Africa</div>
+    <div class="tag-btn" onclick="selectTag(this, 'South America')">🌎 South America</div>
+    <div class="tag-btn" onclick="selectTag(this, 'World Facts')">🌐 World Facts</div>
+  </div>
+
+  <label>Short Description (Excerpt)</label>
+  <input type="text" id="excerpt" placeholder="2-3 line mein summary likho..." />
+
+  <label>Image URL (Pexels.com se free image link lo)</label>
+  <input type="text" id="image" placeholder="https://images.pexels.com/photos/..." />
+
+  <label>Post Content — Paragraphs (Urdu + English dono likho)</label>
+  <div id="paras-container">
+    <div class="para-row">
+      <textarea placeholder="Pehla paragraph — Urdu mein likho phir English mein..."></textarea>
+      <button class="remove-btn btn" onclick="removePara(this)">✕</button>
+    </div>
+  </div>
+  <button class="add-para-btn" onclick="addPara()">+ Naya Paragraph Add Karo</button>
+
+  <label>Post ID (har post ka alag number)</label>
+  <input type="number" id="postid" value="8" min="1" />
+
+  <button class="btn" onclick="generateCode()">⚡ Code Generate Karo</button>
+</div>
+
+<div class="card" id="output-card" style="display:none">
+  <h3 style="color:#c9a84c; margin-bottom:12px;">✓ Tumhara Post Code Ready Hai!</h3>
+
+  <div class="preview" id="preview-box"></div>
+
+  <div class="output-box" id="output-box"></div>
+  <button class="btn-copy" onclick="copyCode()">📋 Code Copy Karo</button>
+  <div class="success" id="success-msg">✓ Code copy ho gaya! Ab posts.js mein paste karo.</div>
+
+  <div class="steps">
+    <h3>📋 Ab Yeh Karo:</h3>
+    <ol>
+      <li><strong>Desktop par</strong> zaaz-world-explore folder kholo</li>
+      <li><strong>posts.js</strong> file Notepad mein kholo</li>
+      <li>Sabse <strong>neeche jao</strong> — <code>];</code> se pehle</li>
+      <li>Last post ke baad <strong>comma lagao</strong> phir yeh code paste karo</li>
+      <li><strong>Ctrl+S</strong> se save karo</li>
+      <li><strong>GitHub</strong> par jao aur updated posts.js upload karo</li>
+      <li>Blog <strong>automatically update</strong> ho jayega! 🎉</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+  let selectedTag = 'Pakistan';
+
+  function selectTag(el, tag) {
+    document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedTag = tag;
+  }
+
+  function addPara() {
+    const container = document.getElementById('paras-container');
+    const div = document.createElement('div');
+    div.className = 'para-row';
+    div.innerHTML = `<textarea placeholder="Paragraph — Urdu phir English..."></textarea><button class="remove-btn btn" onclick="removePara(this)">✕</button>`;
+    container.appendChild(div);
+  }
+
+  function removePara(btn) {
+    const rows = document.querySelectorAll('.para-row');
+    if (rows.length > 1) btn.parentElement.remove();
+  }
+
+  function generateCode() {
+    const title = document.getElementById('title').value.trim();
+    const excerpt = document.getElementById('excerpt').value.trim();
+    const image = document.getElementById('image').value.trim() || 'https://images.pexels.com/photos/3889843/pexels-photo-3889843.jpeg?auto=compress&w=600';
+    const id = document.getElementById('postid').value;
+    const paras = document.querySelectorAll('#paras-container textarea');
+
+    if (!title || !excerpt) {
+      alert('Title aur Description zaroor likho!');
+      return;
+    }
+
+    const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    let contentHtml = '';
+    paras.forEach(p => {
+      if (p.value.trim()) contentHtml += `      <p>${p.value.trim()}</p>\n`;
+    });
+
+    const code = `  ,{
+    id: ${id},
+    title: "${title}",
+    tag: "${selectedTag}",
+    date: "${today}",
+    excerpt: "${excerpt}",
+    image: "${image}",
+    content: \`
+${contentHtml}    \`
+  }`;
+
+    document.getElementById('output-box').textContent = code;
+    document.getElementById('preview-box').innerHTML = `<h2>${title}</h2><p style="color:#c9a84c;font-size:0.8rem;margin:6px 0 12px">${selectedTag} • ${today}</p><p>${excerpt}</p>`;
+    document.getElementById('output-card').style.display = 'block';
+    document.getElementById('output-card').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function copyCode() {
+    const text = document.getElementById('output-box').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const msg = document.getElementById('success-msg');
+      msg.style.display = 'block';
+      setTimeout(() => msg.style.display = 'none', 3000);
+    });
+  }
+</script>
+
+</body>
+</html>
